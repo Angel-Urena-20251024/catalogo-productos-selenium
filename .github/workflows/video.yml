@@ -1,0 +1,32 @@
+name: Grabar demo Selenium
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Preparar escritorio y grabador
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg xvfb openbox
+      - name: Instalar Selenium
+        run: python -m pip install -r requirements.txt
+      - name: Grabar los quince escenarios y el reporte real
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1920x1080x24" python tools/record_demo.py
+      - name: Conservar MP4 y evidencias
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: video-selenium
+          path: |
+            videos/
+            reports/
+          if-no-files-found: error
+          retention-days: 30
