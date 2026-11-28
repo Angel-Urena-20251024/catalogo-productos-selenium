@@ -1,0 +1,16 @@
+﻿id,story,kind,title,expected,method
+CP01,HU01,Camino feliz,Acceder con credenciales válidas,"Se abre el catálogo, la sesión persiste al recargar y cerrar sesión devuelve al login.",test_01_login_feliz
+CP02,HU01,Negativa,Rechazar una contraseña incorrecta,"Se informa el error, permanece el login y no se crea una sesión.",test_01_login_negativo
+CP03,HU01,Límites,Contraseña de siete caracteres frente al mínimo de ocho,Se rechaza la contraseña de siete caracteres y no se permite acceder sin sesión.,test_01_login_limites
+CP04,HU02,Camino feliz,Crear un producto válido,Cuaderno se registra con RD$150.25 y diez unidades; permanece al recargar.,test_02_crear_feliz
+CP05,HU02,Negativa,Rechazar un precio negativo al crear,Aparece el error de precio y no se incorpora ningún registro.,test_02_crear_negativo
+CP06,HU02,Límites,Crear con los máximos permitidos,"Acepta nombre de 100 caracteres, precio 9999999 y existencias 1000000; no admite un carácter 101.",test_02_crear_limites
+CP07,HU03,Camino feliz,Consultar y buscar por nombre con tildes,LÁPIZ encuentra Lápiz; Todos vuelve a mostrar los dos productos.,test_03_consultar_feliz
+CP08,HU03,Negativa,Buscar un nombre inexistente,Se muestran cero coincidencias y se conservan los dos registros originales.,test_03_consultar_negativo
+CP09,HU03,Límites,Buscar un nombre de cien caracteres,"Acepta la consulta de 100 caracteres, impide el carácter 101 y encuentra el nombre completo.",test_03_consultar_limites
+CP10,HU04,Camino feliz,Editar precio y existencias,El registro conserva su identificador y pasa a RD$175.50 y ocho unidades.,test_04_editar_feliz
+CP11,HU04,Negativa,Rechazar un precio con tres decimales al editar,Se informa el error y se conservan RD$150.25 y diez unidades.,test_04_editar_negativo
+CP12,HU04,Límites,Editar con los mínimos permitidos,"Acepta un nombre de un carácter, precio cero y existencias cero.",test_04_editar_limites
+CP13,HU05,Camino feliz,Confirmar la eliminación de un producto,Se elimina Cuaderno y se conserva el otro producto.,test_05_eliminar_feliz
+CP14,HU05,Negativa,Cancelar una eliminación solicitada,La eliminación se cancela y el producto permanece sin cambios.,test_05_eliminar_negativo
+CP15,HU05,Límites,Eliminar el último producto,"El listado queda vacío, el contador muestra cero y la pantalla permite crear otro producto.",test_05_eliminar_limites

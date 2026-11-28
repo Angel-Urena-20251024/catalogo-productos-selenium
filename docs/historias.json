@@ -1,0 +1,96 @@
+[
+  {
+    "id": "HU01",
+    "title": "Iniciar y cerrar sesión",
+    "persona": "Como administrador del catálogo, quiero iniciar sesión para acceder al inventario y cerrar la sesión al terminar.",
+    "acceptance": [
+      "Con admin y Catalogo2026! se abre el catálogo y se crea una cookie de sesión HttpOnly y SameSite=Strict.",
+      "La sesión se mantiene al recargar mientras no expire. Cerrar sesión elimina el acceso.",
+      "Sin sesión, abrir el catálogo lleva al formulario de acceso."
+    ],
+    "rejection": [
+      "Credenciales incorrectas: mostrar Usuario o contraseña incorrectos y mantener el acceso bloqueado.",
+      "Usuario fuera del intervalo de 5 a 30 caracteres o contraseña fuera de 8 a 64: mostrar el error y no crear sesión."
+    ],
+    "tests": [
+      "CP01",
+      "CP02",
+      "CP03"
+    ]
+  },
+  {
+    "id": "HU02",
+    "title": "Registrar productos",
+    "persona": "Como administrador, quiero registrar nombre, precio y existencias para incorporar productos al inventario.",
+    "acceptance": [
+      "Un registro válido aparece en la tabla y permanece al recargar.",
+      "El nombre admite de 1 a 100 caracteres tras quitar espacios exteriores. El precio admite de 0 a 9999999 con hasta dos decimales. Las existencias admiten enteros de 0 a 1000000.",
+      "Se aceptan los máximos permitidos y se impide escribir un carácter 101 en el nombre."
+    ],
+    "rejection": [
+      "Nombre vacío o compuesto solo por espacios: no crear un registro.",
+      "Precio negativo, superior al máximo o con más de dos decimales; existencias negativas, decimales o superiores al máximo: mostrar error y conservar el inventario."
+    ],
+    "tests": [
+      "CP04",
+      "CP05",
+      "CP06"
+    ]
+  },
+  {
+    "id": "HU03",
+    "title": "Consultar y buscar productos",
+    "persona": "Como administrador, quiero consultar el inventario y buscar por nombre para localizar productos sin modificar sus datos.",
+    "acceptance": [
+      "El listado presenta nombre, precio en RD$, existencias y acciones de cada producto.",
+      "La búsqueda admite coincidencias parciales sin distinguir mayúsculas y minúsculas, incluidas letras acentuadas. Las tildes sí se conservan: lapiz y lápiz son textos distintos.",
+      "Todos restaura el listado completo. El buscador admite hasta 100 caracteres y encuentra un nombre de esa longitud."
+    ],
+    "rejection": [
+      "Una búsqueda sin coincidencias muestra No hay productos que coincidan y cero productos, sin borrar datos.",
+      "Sin sesión, los datos del inventario no están disponibles. No se interpretan comodines ni instrucciones SQL como parte de una consulta."
+    ],
+    "tests": [
+      "CP07",
+      "CP08",
+      "CP09"
+    ]
+  },
+  {
+    "id": "HU04",
+    "title": "Actualizar productos",
+    "persona": "Como administrador, quiero modificar un producto existente para corregir sus datos sin duplicarlo.",
+    "acceptance": [
+      "Editar precarga los datos del producto. Guardar actualiza el mismo identificador y muestra un mensaje de confirmación.",
+      "La validación es la misma que al registrar: nombre de 1 a 100, precio de 0 a 9999999 con hasta dos decimales y existencias enteras de 0 a 1000000.",
+      "Se acepta el límite inferior: nombre de un carácter, precio cero y existencias cero. Cancelar abandona la edición sin guardar."
+    ],
+    "rejection": [
+      "Un precio con tres decimales se rechaza y el producto conserva sus valores anteriores.",
+      "Datos inválidos o un identificador inexistente no deben producir una actualización ni crear otro registro."
+    ],
+    "tests": [
+      "CP10",
+      "CP11",
+      "CP12"
+    ]
+  },
+  {
+    "id": "HU05",
+    "title": "Eliminar productos con confirmación",
+    "persona": "Como administrador, quiero confirmar o cancelar la eliminación de un producto para evitar borrados accidentales.",
+    "acceptance": [
+      "Pulsar Eliminar abre un diálogo con el nombre del producto. Confirmar borra solo el registro elegido.",
+      "Se puede eliminar el último producto; el contador muestra cero, aparece el estado vacío y el formulario de alta sigue disponible."
+    ],
+    "rejection": [
+      "Cancelar o cerrar el diálogo no elimina ni modifica el producto.",
+      "No se permite eliminar un producto sin sesión. Un identificador inexistente no debe afectar a otros registros."
+    ],
+    "tests": [
+      "CP13",
+      "CP14",
+      "CP15"
+    ]
+  }
+]
