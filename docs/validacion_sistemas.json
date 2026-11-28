@@ -1,0 +1,38 @@
+{
+  "macos": {
+    "started": "2026-11-28T03:36:04.657000+00:00",
+    "finished": "2026-11-28T03:37:40.066733+00:00",
+    "environment": {
+      "python": "3.12.10",
+      "sistema": "macOS-26.7.2-arm64-arm-64bit",
+      "selenium": "4.54.0",
+      "modo": "sin ventana",
+      "browser": "chrome",
+      "browser_version": "158.0.8127.37"
+    },
+    "total": 15,
+    "approved": 15,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "windows": {
+    "started": "2026-11-28T03:36:17.003805+00:00",
+    "finished": "2026-11-28T03:37:36.420506+00:00",
+    "environment": {
+      "python": "3.12.10",
+      "sistema": "Windows-2025Server-10.0.26100-SP0",
+      "selenium": "4.54.0",
+      "modo": "sin ventana",
+      "browser": "chrome",
+      "browser_version": "158.0.8127.89"
+    },
+    "total": 15,
+    "approved": 15,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "source_commit": "de26a82",
+  "run": "https://github.com/Angel-Urena-20251024/catalogo-productos-selenium/actions/runs/46103621704"
+}

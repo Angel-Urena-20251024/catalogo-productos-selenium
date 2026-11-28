@@ -77,6 +77,19 @@ El resultado esperado es **15 pruebas aprobadas**, sin errores ni omisiones. Una
 
 GitHub muestra el código de los HTML. Para visualizarlos localmente, descargar el archivo o clonar el repositorio y abrirlo con el navegador. En la pestaña **Actions** también se pueden consultar las ejecuciones en Windows y macOS y sus artefactos.
 
+## Validación en Windows y macOS
+
+La [ejecución verificada de GitHub Actions](https://github.com/Angel-Urena-20251024/catalogo-productos-selenium/actions/runs/46103621704) corresponde al código `de26a82`:
+
+| Sistema | Escenarios Selenium | Fallos | Errores | Capturas |
+| --- | --- | --- | --- | --- |
+| Windows | 15 de 15 aprobados | 0 | 0 | 15 |
+| macOS | 15 de 15 aprobados | 0 | 0 | 15 |
+
+Los reportes originales están en `reports/windows/reporte.html` y `reports/macos/reporte.html`, junto con sus PNG y `resultados.json`. `reports/index.html` conserva una copia del reporte de macOS. Al ejecutar la suite de nuevo, ese índice pasa a mostrar la nueva ejecución; las evidencias verificadas de cada sistema se mantienen en sus carpetas.
+
+También hay dos pruebas de regresión de almacenamiento en `tests/test_storage.py`. Comprueban el cierre de SQLite y la reversión de una transacción fallida. Se ejecutan con el Python del entorno virtual y `-m unittest -v tests.test_storage`.
+
 ## Organización
 
 | Ubicación | Contenido |
