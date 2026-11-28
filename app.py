@@ -12,6 +12,7 @@ import sqlite3
 import sys
 import threading
 import time
+from contextlib import contextmanager
 from decimal import Decimal, InvalidOperation
 from http.cookies import SimpleCookie, CookieError
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -29,11 +30,16 @@ SESSION_LOCK = threading.Lock()
 ROUTES = {}
 
 
+@contextmanager
 def connection():
     db = sqlite3.connect(DB)
     db.row_factory = sqlite3.Row
     db.create_function('casefold', 1, str.casefold, deterministic=True)
-    return db
+    try:
+        with db:
+            yield db
+    finally:
+        db.close()
 
 
 def initialize():
