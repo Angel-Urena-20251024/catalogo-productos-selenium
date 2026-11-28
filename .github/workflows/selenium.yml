@@ -1,0 +1,31 @@
+name: Selenium en Windows y macOS
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  selenium:
+    name: Selenium (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Instalar Selenium
+        run: python -m pip install -r requirements.txt
+      - name: Ejecutar pruebas de navegador
+        run: python run_tests.py
+      - name: Guardar reporte HTML y capturas
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: evidencias-${{ matrix.os }}
+          path: reports/
+          if-no-files-found: error
+          retention-days: 30
