@@ -16,7 +16,9 @@
       "CP01",
       "CP02",
       "CP03"
-    ]
+    ],
+    "jira_key": "KAN-1",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/KAN-1"
   },
   {
     "id": "HU02",
@@ -35,7 +37,9 @@
       "CP04",
       "CP05",
       "CP06"
-    ]
+    ],
+    "jira_key": "KAN-2",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/KAN-2"
   },
   {
     "id": "HU03",
@@ -54,7 +58,9 @@
       "CP07",
       "CP08",
       "CP09"
-    ]
+    ],
+    "jira_key": "KAN-4",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/KAN-4"
   },
   {
     "id": "HU04",
@@ -73,7 +79,9 @@
       "CP10",
       "CP11",
       "CP12"
-    ]
+    ],
+    "jira_key": "KAN-5",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/KAN-5"
   },
   {
     "id": "HU05",
@@ -91,6 +99,8 @@
       "CP13",
       "CP14",
       "CP15"
-    ]
+    ],
+    "jira_key": "KAN-6",
+    "jira_url": "https://selenium-angel-20251024.atlassian.net/browse/KAN-6"
   }
 ]

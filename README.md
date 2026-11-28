@@ -104,6 +104,20 @@ También hay dos pruebas de regresión de almacenamiento en `tests/test_storage.
 | `docs/historias_para_jira.csv` | Preparación para publicar las cinco historias en Jira |
 | `.github/workflows/selenium.yml` | Ejecución automática en Windows y macOS |
 
+## Historias publicadas en Jira
+
+[Tablero individual de la tarea 4](https://selenium-angel-20251024.atlassian.net/jira/software/projects/KAN/boards/1).
+
+| Historia | Jira | Escenarios |
+| --- | --- | --- |
+| HU01 · Iniciar y cerrar sesión | [KAN-1](https://selenium-angel-20251024.atlassian.net/browse/KAN-1) | CP01 a CP03 |
+| HU02 · Registrar productos | [KAN-2](https://selenium-angel-20251024.atlassian.net/browse/KAN-2) | CP04 a CP06 |
+| HU03 · Consultar y buscar productos | [KAN-4](https://selenium-angel-20251024.atlassian.net/browse/KAN-4) | CP07 a CP09 |
+| HU04 · Actualizar productos | [KAN-5](https://selenium-angel-20251024.atlassian.net/browse/KAN-5) | CP10 a CP12 |
+| HU05 · Eliminar productos con confirmación | [KAN-6](https://selenium-angel-20251024.atlassian.net/browse/KAN-6) | CP13 a CP15 |
+
+Cada historia contiene criterios de aceptación y rechazo, escenarios con resultados esperados y enlaces al código, matriz, plan, reportes y capturas. El tablero requiere acceso al sitio de Jira; todavía no se han enviado invitaciones al profesor ni al monitor por indicación del autor.
+
 ## Entrega académica
 
 El profesor exige **tres enlaces en Texto en línea**: repositorio de GitHub, tablero de Jira o Azure DevOps y video público en YouTube o OneDrive. Las historias deben estar publicadas en el tablero con criterios de aceptación y rechazo. El CSV y los documentos locales de preparación no sustituyen ese requisito. No se entregan ZIP ni historias en PDF, Word o README como sustituto del tablero.

@@ -9,3 +9,5 @@ __pycache__/
 browser-cache/
 .selenium-cache/
 artifacts/
+
+videos/
