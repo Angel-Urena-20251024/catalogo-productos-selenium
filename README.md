@@ -1,21 +1,32 @@
-# Catálogo de productos con pruebas Selenium
+# Catálogo de productos con Selenium
 
-Proyecto individual de **Ángel Javier Ureña Valenzuela · 2025-1024**, para la tarea 4 de Programación III. Parte del catálogo desarrollado para la tarea 3 y añade autenticación y pruebas de navegador. Esta copia se mantiene en un repositorio independiente.
+**Estudiante:** Ángel Javier Ureña Valenzuela
+**Matrícula:** 2025-1024
+**Asignatura:** Programación III
+**Tarea 4:** Pruebas automatizadas con Selenium
 
-La aplicación permite iniciar sesión, registrar, consultar, buscar, actualizar y eliminar productos. La suite contiene **15 escenarios**, organizados en cinco historias con camino feliz, prueba negativa y prueba de límites. Utiliza Selenium WebDriver en Python; no utiliza Selenium IDE.
+Para esta tarea utilicé como base el catálogo de productos de
+la tarea 3, agregando el inicio de sesión y las pruebas
+automatizadas con Selenium en Python.
+
+El sistema permite registrar, consultar, buscar, editar y
+eliminar productos. Se realizaron 15 pruebas correspondientes
+a cinco historias de usuario.
 
 ## Requisitos
 
 - Windows o macOS.
-- Python **3.10 o posterior**; la automatización de GitHub usa Python 3.12.
-- Git para clonar el repositorio, o descargar el código desde GitHub para probarlo localmente.
-- Internet para instalar Selenium y descargar el navegador y su controlador la primera vez.
+- Python 3.10 o superior.
+- Git.
+- Conexión a internet para instalar las dependencias.
 
-Selenium Manager prepara una versión estable de Chrome for Testing. No hace falta instalar manualmente ChromeDriver. Se puede reutilizar una instalación indicando las variables opcionales `CHROME_BINARY` y `CHROMEDRIVER`.
+Selenium Manager se encarga de preparar el navegador y su
+controlador, por lo que no es necesario instalar ChromeDriver
+manualmente.
 
-## Windows
+## Instalación en Windows
 
-Abrir PowerShell y ejecutar una línea a la vez:
+Abrir PowerShell y ejecutar:
 
 ```powershell
 git clone https://github.com/Angel-Urena-20251024/catalogo-productos-selenium.git
@@ -25,11 +36,11 @@ py -3 -m venv .venv
 .\.venv\Scripts\python.exe app.py
 ```
 
-## macOS
+## Instalación en macOS
 
-Abrir Terminal y ejecutar una línea a la vez:
+Abrir la terminal y ejecutar:
 
-```sh
+```bash
 git clone https://github.com/Angel-Urena-20251024/catalogo-productos-selenium.git
 cd catalogo-productos-selenium
 python3 -m venv .venv
@@ -37,89 +48,115 @@ python3 -m venv .venv
 .venv/bin/python app.py
 ```
 
-## Probar la aplicación manualmente
+## Acceso al sistema
 
-Con el servidor en ejecución, abrir **http://127.0.0.1:8000** en esa misma computadora.
+Abrir la siguiente dirección en el navegador:
 
-- Usuario de demostración: **admin**.
-- Contraseña de demostración: **Catalogo2026!**.
+http://127.0.0.1:8000
 
-Registrar un cuaderno con precio 150.25 y diez unidades. Buscarlo, editar sus existencias, cancelar una eliminación y luego confirmarla. Cerrar sesión debe devolver al formulario de acceso. Para detener el servidor, presionar **Control + C** en la terminal.
+Credenciales de prueba:
 
-`catalogo.db` se crea localmente y está excluido de Git. Esas credenciales pertenecen exclusivamente a esta demostración. Las variables `CATALOGO_USER` y `CATALOGO_PASSWORD` permiten cambiarlas; deben respetar los intervalos indicados en el login. El servidor escucha únicamente en la propia computadora y no está pensado como despliegue público.
+- Usuario: `admin`
+- Contraseña: `Catalogo2026!`
 
-## Ejecutar todas las pruebas
+Estas credenciales son únicamente para la demostración.
 
-No hace falta iniciar `app.py`: la suite prepara un servidor y una base temporal propios.
+Una vez dentro del sistema se pueden registrar productos,
+buscarlos, modificar sus datos y eliminarlos.
 
-**Windows:**
+La base de datos SQLite se crea automáticamente de forma local.
+
+Para detener el programa, presionar Control + C en la terminal.
+
+## Ejecutar las pruebas automatizadas
+
+No es necesario iniciar el servidor manualmente para ejecutar
+las pruebas, ya que utilizan su propio servidor y una base de
+datos temporal.
+
+En Windows:
 
 ```powershell
 .\.venv\Scripts\python.exe run_tests.py
 ```
 
-**macOS:**
+En macOS:
 
-```sh
+```bash
 .venv/bin/python run_tests.py
 ```
 
-Para mostrar el navegador durante el video, añadir `--visible --pausa 2`. Para ejecutar solo un caso, añadir por ejemplo `--caso CP04`.
+Para visualizar el navegador durante las pruebas, agregar
+`--visible --pausa 2` al comando.
 
-El resultado esperado es **15 pruebas aprobadas**, sin errores ni omisiones. Una prueba negativa aprueba cuando la aplicación rechaza correctamente el dato o la operación inválida.
+Para ejecutar una prueba específica, agregar `--caso CP04`,
+por ejemplo.
+
+El resultado esperado es de 15 pruebas aprobadas.
+
+## Historias de usuario
+
+Las historias de usuario se encuentran documentadas en Jira
+con sus criterios de aceptación y rechazo.
+
+[Ver tablero de Jira](https://selenium-angel-20251024.atlassian.net/jira/software/projects/KAN/boards/1)
+
+| Historia de usuario | Jira | Casos de prueba |
+| --- | --- | --- |
+| HU01 - Iniciar y cerrar sesión | [KAN-1](https://selenium-angel-20251024.atlassian.net/browse/KAN-1) | CP01 a CP03 |
+| HU02 - Registrar productos | [KAN-2](https://selenium-angel-20251024.atlassian.net/browse/KAN-2) | CP04 a CP06 |
+| HU03 - Consultar y buscar productos | [KAN-4](https://selenium-angel-20251024.atlassian.net/browse/KAN-4) | CP07 a CP09 |
+| HU04 - Actualizar productos | [KAN-5](https://selenium-angel-20251024.atlassian.net/browse/KAN-5) | CP10 a CP12 |
+| HU05 - Eliminar productos | [KAN-6](https://selenium-angel-20251024.atlassian.net/browse/KAN-6) | CP13 a CP15 |
+
+Cada historia cuenta con tres escenarios:
+
+- Camino feliz.
+- Prueba negativa.
+- Prueba de límites.
+
+El tablero requiere permisos de acceso en Jira.
 
 ## Reportes y capturas
 
-- `reports/index.html`: último reporte; se abre directamente en el navegador y contiene las capturas incrustadas.
-- `reports/<identificador-de-ejecución>/reporte.html`: reporte de una ejecución concreta.
-- `reports/<identificador-de-ejecución>/capturas/`: PNG automático de cada escenario.
-- `reports/<identificador-de-ejecución>/resultados.json`: resultados y datos del entorno.
+Al finalizar las pruebas se genera un reporte HTML con los
+resultados y las capturas de pantalla de cada escenario.
 
-GitHub muestra el código de los HTML. Para visualizarlos localmente, descargar el archivo o clonar el repositorio y abrirlo con el navegador. En la pestaña **Actions** también se pueden consultar las ejecuciones en Windows y macOS y sus artefactos.
+Los archivos se guardan en la carpeta `reports/`.
 
-## Validación en Windows y macOS
+Para consultar el último reporte, abrir `reports/index.html`
+desde el navegador después de descargar el proyecto.
 
-La [ejecución verificada de GitHub Actions](https://github.com/Angel-Urena-20251024/catalogo-productos-selenium/actions/runs/46103621704) corresponde al código `de26a82`:
+## Resultados de las pruebas
 
-| Sistema | Escenarios Selenium | Fallos | Errores | Capturas |
+Las pruebas también se ejecutaron mediante GitHub Actions
+en Windows y macOS.
+
+| Sistema | Pruebas aprobadas | Fallos | Errores | Capturas |
 | --- | --- | --- | --- | --- |
-| Windows | 15 de 15 aprobados | 0 | 0 | 15 |
-| macOS | 15 de 15 aprobados | 0 | 0 | 15 |
+| Windows | 15/15 | 0 | 0 | 15 |
+| macOS | 15/15 | 0 | 0 | 15 |
 
-Los reportes originales están en `reports/windows/reporte.html` y `reports/macos/reporte.html`, junto con sus PNG y `resultados.json`. `reports/index.html` conserva una copia del reporte de macOS. Al ejecutar la suite de nuevo, ese índice pasa a mostrar la nueva ejecución; las evidencias verificadas de cada sistema se mantienen en sus carpetas.
+Los resultados corresponden al commit `de26a82`.
 
-También hay dos pruebas de regresión de almacenamiento en `tests/test_storage.py`. Comprueban el cierre de SQLite y la reversión de una transacción fallida. Se ejecutan con el Python del entorno virtual y `-m unittest -v tests.test_storage`.
+[Ver ejecución en GitHub Actions](https://github.com/Angel-Urena-20251024/catalogo-productos-selenium/actions/runs/46103621704)
 
-## Organización
+- Reporte de Windows: `reports/windows/reporte.html`
+- Reporte de macOS: `reports/macos/reporte.html`
 
-| Ubicación | Contenido |
+También se incluyen dos pruebas adicionales relacionadas
+con el almacenamiento en SQLite.
+
+## Estructura del proyecto
+
+| Archivo o carpeta | Descripción |
 | --- | --- |
-| `app.py`, `feature_*.py` | Servidor, autenticación, validación y operaciones CRUD |
-| `static/` | Formularios, estilos y comportamiento de la interfaz |
-| `tests/pages.py` | Interacciones de Selenium y esperas explícitas |
-| `tests/test_selenium.py` | Los 15 escenarios y sus aserciones |
-| `run_tests.py` | Ejecución, capturas y generación del HTML |
-| `docs/matriz_pruebas.csv` | Relación entre historias, escenarios y métodos |
-| `docs/PLAN_DE_PRUEBAS.md` | Alcance, reglas, entorno y criterio de aprobación |
-| `docs/historias_para_jira.csv` | Preparación para publicar las cinco historias en Jira |
-| `.github/workflows/selenium.yml` | Ejecución automática en Windows y macOS |
-
-## Historias publicadas en Jira
-
-[Tablero individual de la tarea 4](https://selenium-angel-20251024.atlassian.net/jira/software/projects/KAN/boards/1).
-
-| Historia | Jira | Escenarios |
-| --- | --- | --- |
-| HU01 · Iniciar y cerrar sesión | [KAN-1](https://selenium-angel-20251024.atlassian.net/browse/KAN-1) | CP01 a CP03 |
-| HU02 · Registrar productos | [KAN-2](https://selenium-angel-20251024.atlassian.net/browse/KAN-2) | CP04 a CP06 |
-| HU03 · Consultar y buscar productos | [KAN-4](https://selenium-angel-20251024.atlassian.net/browse/KAN-4) | CP07 a CP09 |
-| HU04 · Actualizar productos | [KAN-5](https://selenium-angel-20251024.atlassian.net/browse/KAN-5) | CP10 a CP12 |
-| HU05 · Eliminar productos con confirmación | [KAN-6](https://selenium-angel-20251024.atlassian.net/browse/KAN-6) | CP13 a CP15 |
-
-Cada historia contiene criterios de aceptación y rechazo, escenarios con resultados esperados y enlaces al código, matriz, plan, reportes y capturas. El tablero requiere acceso al sitio de Jira; todavía no se han enviado invitaciones al profesor ni al monitor por indicación del autor.
-
-## Entrega académica
-
-El profesor exige **tres enlaces en Texto en línea**: repositorio de GitHub, tablero de Jira o Azure DevOps y video público en YouTube o OneDrive. Las historias deben estar publicadas en el tablero con criterios de aceptación y rechazo. El CSV y los documentos locales de preparación no sustituyen ese requisito. No se entregan ZIP ni historias en PDF, Word o README como sustituto del tablero.
-
-El video debe mostrar una ejecución real de las pruebas y sus resultados. Consultar `docs/GUIA_VIDEO.md`. Antes del cierre, comprobar el acceso al código, al tablero y al video desde una sesión sin permisos de edición. No modificar los entregables después de la fecha límite.
+| `app.py` | Archivo principal del programa |
+| `feature_*.py` | Operaciones CRUD |
+| `static/` | Interfaz del sistema |
+| `tests/` | Pruebas automatizadas |
+| `docs/` | Documentación de las pruebas |
+| `reports/` | Reportes HTML y capturas |
+| `run_tests.py` | Ejecución de las pruebas |
+| `requirements.txt` | Dependencias del proyecto |
+| `.github/workflows/` | Configuración de GitHub Actions |
