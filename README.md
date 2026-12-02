@@ -179,8 +179,7 @@ identificador y no debe confundirse con ellas.
 El autor ejecutó la suite real desde Terminal con el navegador visible.
 El resultado de `reports/20261202T053712354519Z/resultados.json` registra
 15/15 aprobados, sin fallos, errores ni omitidos, con 15 capturas automáticas.
-La Terminal informó `Ran 15 tests in 52.220s` y `OK`; la duración entre las
-marcas de inicio y fin del JSON es 52.236 s, que incluye la generación del reporte.
+La Terminal informó `Ran 15 tests in 52.220s` y `OK`.
 
 - [Reporte de la ejecución visible](reports/20261202T053712354519Z/reporte.html)
 - [Resultados y entorno](reports/20261202T053712354519Z/resultados.json)
