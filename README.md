@@ -16,7 +16,7 @@ a cinco historias de usuario.
 ## Requisitos
 
 - Windows o macOS.
-- Python 3.10 o superior.
+- Python 3.12 para reproducir el entorno verificado; Selenium 4.54.0 (fijado en requirements.txt).
 - Git.
 - Conexión a internet para instalar las dependencias.
 
@@ -31,7 +31,7 @@ Abrir PowerShell y ejecutar:
 ```powershell
 git clone https://github.com/Angel-Urena-20251024/catalogo-productos-selenium.git
 cd catalogo-productos-selenium
-py -3 -m venv .venv
+py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe app.py
 ```
@@ -43,7 +43,7 @@ Abrir la terminal y ejecutar:
 ```bash
 git clone https://github.com/Angel-Urena-20251024/catalogo-productos-selenium.git
 cd catalogo-productos-selenium
-python3 -m venv .venv
+python3.12 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python app.py
 ```
@@ -124,8 +124,10 @@ resultados y las capturas de pantalla de cada escenario.
 
 Los archivos se guardan en la carpeta `reports/`.
 
-Para consultar el último reporte, abrir `reports/index.html`
-desde el navegador después de descargar el proyecto.
+`reports/index.html` es una copia del último reporte generado localmente.
+En el commit e07fbff conserva un reporte histórico de macOS; no representa
+la ejecución actual de Actions. Cada nueva ejecución local reemplaza ese índice.
+Abrir los reportes específicos indicados a continuación para evitar confusiones.
 
 ## Resultados de las pruebas
 
@@ -137,12 +139,67 @@ en Windows y macOS.
 | Windows | 15/15 | 0 | 0 | 15 |
 | macOS | 15/15 | 0 | 0 | 15 |
 
-Los resultados corresponden al commit `de26a82`.
+Los resultados de esta tabla corresponden a la ejecución histórica del commit `de26a82` (28 de noviembre de 2026).
 
 [Ver ejecución en GitHub Actions](https://github.com/Angel-Urena-20251024/catalogo-productos-selenium/actions/runs/46103621704)
 
 - Reporte de Windows: `reports/windows/reporte.html`
 - Reporte de macOS: `reports/macos/reporte.html`
+
+### Validación en Windows y macOS del código e07fbff
+
+[GitHub Actions: validación del código e07fbff](https://github.com/Angel-Urena-20251024/catalogo-productos-selenium/actions/runs/46804793451)
+terminó correctamente en Windows y macOS el 2 de diciembre de 2026 UTC
+(1 de diciembre por la noche en República Dominicana).
+
+| Sistema | Ejecución | Aprobados | Fallos / errores / omitidos | Capturas |
+| --- | --- | --- | --- | --- |
+| Windows | `20261202T034456398558Z` | 15/15 | 0 / 0 / 0 | 15 |
+| macOS | `20261202T034449191757Z` | 15/15 | 0 / 0 / 0 | 15 |
+
+- [Reporte actual de Windows](reports/20261202T034456398558Z/reporte.html)
+- [Reporte actual de macOS](reports/20261202T034449191757Z/reporte.html)
+
+Cada carpeta conserva `resultados.json` y `capturas/CP01.png` a `CP15.png`.
+Los archivos proceden de los ZIP originales de esa ejecución, sin alterar
+resultados ni imágenes. Los entornos registrados usan Python 3.12.10 y
+Selenium 4.54.0. En GitHub el HTML se ve como código: descargarlo y abrirlo
+localmente para ver el reporte. Los artefactos de Actions tienen una retención
+configurada de 30 días; conviene conservar estas evidencias en el repositorio.
+
+Las carpetas `reports/windows` y `reports/macos` siguen siendo evidencias
+históricas. No se han sustituido y no deben presentarse como la ejecución actual.
+Los enlaces históricos se conservan para consultar ejecuciones anteriores.
+Las evidencias del código e07fbff y la ejecución visible local se identifican
+por sus carpetas y fechas; una ejecución posterior de Actions tendrá otro
+identificador y no debe confundirse con ellas.
+
+### Ejecución visible en el Mac del autor
+
+El autor ejecutó la suite real desde Terminal con el navegador visible.
+El resultado de `reports/20261202T053712354519Z/resultados.json` registra
+15/15 aprobados, sin fallos, errores ni omitidos, con 15 capturas automáticas.
+La Terminal informó `Ran 15 tests in 52.220s` y `OK`; la duración entre las
+marcas de inicio y fin del JSON es 52.236 s, que incluye la generación del reporte.
+
+- [Reporte de la ejecución visible](reports/20261202T053712354519Z/reporte.html)
+- [Resultados y entorno](reports/20261202T053712354519Z/resultados.json)
+- [Capturas CP01 a CP15](reports/20261202T053712354519Z/capturas/)
+
+Entorno registrado: Python 3.12.16, Selenium 4.54.0, Chrome 158.0.8127.91,
+macOS 27.2.1 ARM64 y modo `visible`. Inicio: 2 de diciembre de 2026,
+05:37:12 UTC (01:37:12 en República Dominicana). Esta ejecución local
+es distinta de los dos trabajos de Actions anteriores y no es el video de entrega.
+Las imágenes incrustadas en el HTML coinciden con los PNG originales.
+
+Para grabar otra ejecución real desde la carpeta del proyecto:
+
+```bash
+.venv/bin/python run_tests.py --visible --pausa 2
+```
+
+No iniciar `app.py` por separado. La suite prepara su servidor y base temporal.
+Cada nueva ejecución conserva su carpeta y actualiza solo el índice local.
 
 También se incluyen dos pruebas adicionales relacionadas
 con el almacenamiento en SQLite.
